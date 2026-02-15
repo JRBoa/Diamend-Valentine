@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diamend 💘</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#ff4fa3,#ff85c2);
+      overflow:hidden;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 20px 60px rgba(0,0,0,.25);
+      width:min(520px,90vw);
+    }
+
+    h1{
+      font-size:40px;
+      margin:0;
+    }
+
+    p{
+      margin:15px 0;
+      font-size:16px;
+      opacity:.8;
+    }
+
+    .btnRow{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    button{
+      border:none;
+      padding:14px 20px;
+      border-radius:15px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .yes{
+      background:#22c55e;
+      color:white;
+    }
+
+    .no{
+      background:#ef4444;
+      color:white;
+      position:relative;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      background:rgba(0,0,0,.4);
+    }
+
+    .overlay.show{
+      display:flex;
+    }
+
+    .modal{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      width:min(420px,90vw);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <h1>Diamend 💎</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="btnRow">
+      <button class="yes" id="yesBtn">Yes 💖</button>
+      <button class="no" id="noBtn">No 😭</button>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <h2>AYOOO LET’S GO 💘</h2>
+      <p>Diamend is officially my Valentine 😌</p>
+      <button class="yes" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const overlay = document.getElementById("overlay");
+
+    function moveNo(){
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.position="fixed";
+      noBtn.style.left=x+"px";
+      noBtn.style.top=y+"px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+
+    yesBtn.addEventListener("click", ()=>{
+      overlay.classList.add("show");
+    });
+
+    function closeModal(){
+      overlay.classList.remove("show");
+    }
+  </script>
+</body>
+</html>
