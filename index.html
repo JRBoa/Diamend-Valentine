@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Diamend 💘</title>
+  <title>Diamend 💎</title>
 
   <style>
     body{
@@ -17,6 +17,48 @@
       overflow:hidden;
     }
 
+    /* Floating Hearts Background */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    .heart{
+      position:absolute;
+      width:18px;
+      height:18px;
+      transform: rotate(45deg);
+      background: rgba(255,255,255,.85);
+      border-radius:4px;
+      animation: floatUp linear infinite;
+      opacity:.9;
+    }
+
+    .heart:before,
+    .heart:after{
+      content:"";
+      position:absolute;
+      width:18px;
+      height:18px;
+      background: inherit;
+      border-radius:50%;
+    }
+
+    .heart:before{ left:-9px; top:0; }
+    .heart:after{ top:-9px; left:0; }
+
+    @keyframes floatUp{
+      from{
+        transform: translateY(20vh) rotate(45deg) scale(var(--s));
+      }
+      to{
+        transform: translateY(-120vh) rotate(45deg) scale(var(--s));
+      }
+    }
+
+    /* Card */
     .card{
       background:white;
       padding:35px;
@@ -24,10 +66,12 @@
       text-align:center;
       box-shadow:0 20px 60px rgba(0,0,0,.25);
       width:min(520px,90vw);
+      position:relative;
+      z-index:2;
     }
 
     h1{
-      font-size:40px;
+      font-size:42px;
       margin:0;
     }
 
@@ -51,6 +95,7 @@
       font-size:18px;
       font-weight:bold;
       cursor:pointer;
+      min-width:140px;
     }
 
     .yes{
@@ -64,6 +109,7 @@
       position:relative;
     }
 
+    /* Popup */
     .overlay{
       position:fixed;
       inset:0;
@@ -71,6 +117,7 @@
       justify-content:center;
       align-items:center;
       background:rgba(0,0,0,.4);
+      z-index:10;
     }
 
     .overlay.show{
@@ -88,6 +135,11 @@
 </head>
 
 <body>
+
+  <!-- Floating Hearts -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- Card -->
   <main class="card">
     <h1>Diamend 💎</h1>
     <p>Will you be my Valentine?</p>
@@ -98,28 +150,57 @@
     </div>
   </main>
 
+  <!-- Popup -->
   <div class="overlay" id="overlay">
     <div class="modal">
-      <h2>AYOOO LET’S GO 💘</h2>
-      <p>Diamend is officially my Valentine 😌</p>
+      <h2>Happy Valentine’s Day 💎 Be mine 💘</h2>
       <button class="yes" onclick="closeModal()">Close</button>
     </div>
   </div>
 
   <script>
+    /* Floating Hearts Generator */
+    const heartsWrap = document.getElementById("hearts");
+    const HEART_COUNT = 28;
+
+    function rand(min,max){
+      return Math.random() * (max-min) + min;
+    }
+
+    for(let i=0;i<HEART_COUNT;i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+
+      h.style.left = rand(0,100) + "vw";
+      h.style.animationDuration = rand(6,14) + "s";
+      h.style.animationDelay = "-" + rand(0,10) + "s";
+      h.style.setProperty("--s", rand(0.7,1.8));
+      h.style.opacity = rand(0.55,0.95);
+
+      heartsWrap.appendChild(h);
+    }
+
+    /* No Button Runs Away */
     const noBtn = document.getElementById("noBtn");
-    const yesBtn = document.getElementById("yesBtn");
-    const overlay = document.getElementById("overlay");
 
     function moveNo(){
-      const x = Math.random() * (window.innerWidth - 120);
+      const x = Math.random() * (window.innerWidth - 140);
       const y = Math.random() * (window.innerHeight - 60);
+
       noBtn.style.position="fixed";
       noBtn.style.left=x+"px";
       noBtn.style.top=y+"px";
     }
 
     noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", (e)=>{
+      e.preventDefault();
+      moveNo();
+    });
+
+    /* Yes Button Popup */
+    const yesBtn = document.getElementById("yesBtn");
+    const overlay = document.getElementById("overlay");
 
     yesBtn.addEventListener("click", ()=>{
       overlay.classList.add("show");
@@ -129,5 +210,6 @@
       overlay.classList.remove("show");
     }
   </script>
+
 </body>
 </html>
